@@ -1,0 +1,17 @@
+BrickLV.Chan[0].TwoPhaseMode = 1 // Motor #1 amp output mode, 2-phase, Stepper
+BrickLV.Chan[1].TwoPhaseMode = 1 // Motor #2 amp output mode, 2-phase, Stepper
+BrickLV.Chan[2].TwoPhaseMode = 1 // Motor #3 amp output mode, 2-phase, Stepper
+BrickLV.Chan[3].TwoPhaseMode = 0 // Motor #4 amp output mode, 2-phase, Stepper
+BrickLV.Chan[4].TwoPhaseMode = 1 // Motor #5 amp output mode, 2-phase, Stepper
+BrickLV.Chan[5].TwoPhaseMode = 1 // Motor #6 amp output mode, 2-phase, Stepper
+BrickLV.Chan[6].TwoPhaseMode = 1 // Motor #7 amp output mode, 2-phase, Stepper
+BrickLV.Chan[7].TwoPhaseMode = 1 // Motor #8 amp output mode, 2-phase, Stepper
+
+BrickLV.Chan[0].I2tWarnOnly = 0 // Motor #1 Amp I2T action, kill motor & display fault
+BrickLV.Chan[1].I2tWarnOnly = 0 // Motor #2 Amp I2T action, kill motor & display fault
+BrickLV.Chan[2].I2tWarnOnly = 0 // Motor #3 Amp I2T action, kill motor & display fault
+BrickLV.Chan[3].I2tWarnOnly = 0 // Motor #4 Amp I2T action, kill motor & display fault
+BrickLV.Chan[4].I2tWarnOnly = 0 // Motor #5 Amp I2T action, kill motor & display fault
+BrickLV.Chan[5].I2tWarnOnly = 0 // Motor #6 Amp I2T action, kill motor & display fault
+BrickLV.Chan[6].I2tWarnOnly = 0 // Motor #7 Amp I2T action, kill motor & display fault
+BrickLV.Chan[7].I2tWarnOnly = 0 // Motor #8 Amp I2T action, kill motor & display fault

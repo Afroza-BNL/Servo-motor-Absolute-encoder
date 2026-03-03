@@ -1,0 +1,18 @@
+0000000007: Starting EcMasterDemo application
+0000000007: EcMasterDemo logs initialized with AppContext.LogParms.dwLogLevel: 5
+0000000007: EcMasterDemo: Full command line :  -rtl8169 0x01010000 1 -sp
+0000000007: pLinkParms->LogParms.dwLogLevel = pAppParms->dwMasterLogLevel: 3
+0000000007: EcMasterDemo main thread CPU affinity: 0
+0000000007: EcMasterApp: start Remote API Server now
+0000000009: EcDemoApp: Run demo now with cycle time 199 usec
+0000000009: EcDemoApp verbose level: 3 set
+0000000009: EC-Master V3.1.1.03 (Unrestricted) for Xenomai Copyright acontis technologies GmbH @ 2021
+0000000012: OsGetLinkLayerRegFunc: dlopen returned error '//libemllRTL8169.so: cannot open shared object file: No such file or directory'
+0000000012: emllRTL8169 V3.1.1.03 (Unrestricted) Copyright acontis technologies GmbH @ 2021
+0000000016: EcDemoApp: ecatSetOemKey() successful
+0000000016: EcDemoApp: EtherCAT network adapter MAC: A0-22-4E-90-E9-17
+0000000017: EcDemoApp: Current thread priority = 97
+0000000018: EcDempApp: tEcJobTask thread CPU Index = 1
+0000000018: tEcJobTask: ACONTIS_MASTER_READY not true yet
+0000000028: EcDemoApp: tEcJobTask created successfully
+0000000028: EcDemoApp: PMAC related initializations Done & ACONTIS_MASTER_READY = true

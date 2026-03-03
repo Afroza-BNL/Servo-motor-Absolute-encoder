@@ -1,0 +1,83 @@
+[PMAC_HARDWARE]
+Gate1AutoDetect=0x0
+Gate2AutoDetect=0x0
+Gate3AutoDetect=0x3
+CardIOAutoDetect=0x3
+CardDPRAutoDetect=0x0
+[PMAC_CONFIG]
+// *** EOF 
+Successful Configuration using "/var/ftp/usrflash/Project/Configuration/pp_save.cfg"
+// *** EOF 
+Successful Custom Configuration using "/var/ftp/usrflash/Project/Configuration/pp_custom_save.cfg"
+[PMAC_PROJECT]
+Start of Project Loading using INI File: "/var/ftp/usrflash/Project/Configuration/pp_proj.ini"
+Including Project File: /var/ftp/usrflash/Project/Configuration/pp_disable.txt 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/1 - clocks.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/2 - data packing.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/3 - amp mode.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/4 - pwmsf.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/5 - i2t.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/6 - ect.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/7 - motors.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/global definitions.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/macro settings.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Libraries/subprog1.pmc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Motion Programs/prog1.pmc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc1.plc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc4.plc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc5.plc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc7.plc 
+Including Project File: /var/ftp/usrflash/Project/Configuration/pp_startup.txt 
+57 Project Symbols were created for gpascii -2 communication
+Status: Successful load of preprocessed File: "/var/ftp/usrflash/Temp/pp_proj.pma"
+[PMAC_PROJECT]
+Start of Project Loading using INI File: "/var/ftp/usrflash/Project/Configuration/pp_proj.ini"
+Including Project File: /var/ftp/usrflash/Project/Configuration/pp_disable.txt 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/1 - clocks.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/2 - data packing.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/3 - amp mode.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/4 - pwmsf.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/5 - i2t.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/6 - ect.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/7 - motors.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/global definitions.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/macro settings.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Libraries/subprog1.pmc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Motion Programs/prog1.pmc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc1.plc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc4.plc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc5.plc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc7.plc 
+Including Project File: /var/ftp/usrflash/Project/Configuration/pp_startup.txt 
+57 Project Symbols were created for gpascii -2 communication
+[PMAC_PROJECT]
+Start of Project Loading using INI File: "/var/ftp/usrflash/Project/Configuration/pp_proj.ini"
+LoadRTUserCode() Delta Time (sec) = 0.000641
+Including Project File: /var/ftp/usrflash/Project/Configuration/pp_disable.txt 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/1 - clocks.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/2 - data packing.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/3 - amp mode.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/4 - pwmsf.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/5 - i2t.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/6 - ect.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/7 - motors.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/global definitions.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Global Includes/macro settings.pmh 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Libraries/subprog1.pmc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/Motion Programs/prog1.pmc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc1.plc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc4.plc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc5.plc 
+Including Project File: /var/ftp/usrflash/Project/PMAC Script Language/PLC Programs/plc7.plc 
+Including Project File: /var/ftp/usrflash/Project/Configuration/pp_startup.txt 
+Status: Pass 1 Create debug file, #defines, *.h & .sym files, Time (sec) = 0.074069
+Status: Pass 2 Verify prog calls, local stack & labels, Time (sec)  = 0.014502
+57 Project Symbols were created for gpascii -2 communication
+Status: Create PPMAC Symbol Table & Run CPP Time (sec) = 0.211770
+Status: Successful load of preprocessed File: "/var/ftp/usrflash/Temp/pp_proj.pma"
+Status: Download to PPMAC Command Processor, Time (sec) = 0.034934
+Status: Final pp_proj.h & Run Background C Apps, Time (sec) = 0.125568
+Project Preprocessing & Load Total Time (sec) = 0.461604
+[PMAC_CONFIG]
+Successful: SaveConfiguration using /var/ftp/usrflash/Project/Configuration/pp_save.cfg
+Successful: SaveCustomConfiguration using template /var/ftp/usrflash/Project/Configuration/pp_custom_save.tpl

@@ -1,0 +1,17 @@
+Sys.WpKey=$AAAAAAAA;
+//MACRO Communication Setup
+Gate3[0].MacroEnableA=$0FC00300; // Activate 2 Servo Nodes and 0 IO Nodes of MACRO A
+// & 2 auxiliary nodes 14 and 15.
+// The sync packet node is set to 15.
+Gate3[0].MacroModeA=$403000; // Set MACRO A as master
+
+//Gate3[0].MacroEnableB=$1FBFFF00; // Activate 8 Servo Nodes and 6 IO Nodes of MACRO B
+// & 1 auxiliary node, 15. The synch packet node is set to 15.
+//Gate3[0].MacroModeB=$001000; // Set MACRO B as master to synchronize clock
+
+Macro.TestPeriod=10/Sys.ServoPeriod; // MACRO Ring Check Period [servo cycles]
+// (Related to I80 in Turbo)
+Macro.TestMaxErrors=Macro.TestPeriod/10; // MACRO Maximum Ring Error Count (Related to I81 in Turbo)
+Macro.TestReqdSynchs=Macro.TestPeriod - Macro.TestMaxErrors; // MACRO Minimum Sync Packet Count // (Related to I82 in Turbo)
+
+Sys.WpKey=0;

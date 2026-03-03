@@ -1,0 +1,186 @@
+CLOSE
+
+//###############################################################################
+// Encoder Loss Detection PLC 4 for NSLS-II Power Brick LV
+//  
+// Jun Ma 2024-10
+// Used variables: P400..499, Sys.Udata[0..8]
+//
+// This PLC will go through 8 axes and check encoder loss status depending on 
+// the encoder type defintion (P40X). The encoder loss will be handled by Power 
+// PMAC built in encoder loss function (Motor[X].EncLoss). Detailed loss/error
+// information will be put into (P41X).
+// 
+// P40X defines the feedback types, where X is the channel # 
+// 0:  no loss protection or no encoder
+// 1:  quadrature encoder
+// 2:  Renishaw BiSS-C
+// 3:  Reserved for any future cases
+//  
+// Encoder loss status will be reflected on motor[x].EncLoss parameter
+// 0:	No encoder loss/error
+// 1:	With encoder loss/error (status locked)
+//
+// Once encoder loss/error status activated, P41X defines the error details.
+// X is the channel #.
+// bit number
+// 0:	Encoder scale should be cleaneds
+// 1:	Absolute position data not valid or temperature too high
+// 2:	CRC Error (possible disconnection)
+// 3:	Timeout Error
+// 
+//###############################################################################
+
+P400..499=0;
+#define ENCODER_NULL			0	// NO encoder
+#define ENCODER_QUAD			1	// Quadrature encoder
+#define ENCODER_RENISHAW_BISS	2	// Renishaw BiSS-C encoder
+
+// defines encoder types (default with encoder loss function disabled)
+P401 = ENCODER_NULL;		// axis #1 
+P402 = ENCODER_NULL;		// axis #2
+P403 = ENCODER_NULL;		// axis #3
+P404 = ENCODER_NULL;		// axis #4
+P405 = ENCODER_NULL;		// axis #5
+P406 = ENCODER_NULL;		// axis #6
+P407 = ENCODER_NULL;		// axis #7
+P408 = ENCODER_NULL;		// axis #8
+
+#define DEBOUNCE_LIMIT			5	// Signal debounce times
+#define _axis_no                P400
+#define encoder_type(x)			P(x+400)
+#define eloss_status(x)			motor[x].EncLoss
+#define	eloss_ptr(x)			motor[x].pEncLoss
+#define eloss_level(x)			motor[x].EncLossLevel
+#define eloss_limit(x)			motor[x].EncLossLimit
+#define eloss_bit(x)			motor[x].EncLossBit
+#define eloss_biss_ptr(x)		Sys.Udata[x].a
+#define eloss_biss_error(x)		P(x+410)
+#define eloss_biss_status(x)	P(x+420)
+#define biss_bit16_debounce(x)	P(x+430)
+#define biss_bit17_debounce(x)	P(x+440)
+#define biss_bit22_debounce(x)	P(x+450)
+#define biss_bit23_debounce(x)	P(x+460)
+#define biss_good_debounce(x)	p(x+470)
+#define eloss_init_status       P499
+
+// assign quadrature encoder eloss pointer
+open subprog assign_quad_eloss_ptr(x)
+	local i = int((x-1)/4);
+	local j = (x-1)%4;
+	eloss_ptr(x) = PowerBrick[i].Chan[j].Status.a;
+return;
+close
+
+// assign biss-c encoder eloss status
+open subprog get_biss_eloss_status(x)
+	local i = int((x-1)/4);
+	local j = (x-1)%4;
+	eloss_biss_status(x) =  ACC84B[i].Chan[j].SerialEncDataB;	// comment out this line if your system doesn't support BiSS-C encoder
+return;
+close
+
+//**********************************************************
+
+CLEAR GATHER;
+CLEAR PLC 4;
+OPEN PLC 4
+
+local axis_no = 0;
+eloss_init_status = 0;
+_axis_no = axis_no;
+
+if(eloss_init_status == 0){
+	axis_no = 1;
+	_axis_no = axis_no;
+	while(axis_no < 9){
+		switch(encoder_type(axis_no)){
+		// quad encoder
+		case ENCODER_QUAD:
+			call assign_quad_eloss_ptr(axis_no);
+			eloss_bit(axis_no) = 28;
+			eloss_level(axis_no) = 1;
+			eloss_limit(axis_no) = 0;
+			break;
+		// Renishaw BiSS-C encoder
+		case ENCODER_RENISHAW_BISS:
+			eloss_ptr(axis_no) = eloss_biss_ptr(axis_no);
+			eloss_bit(axis_no) = 31;
+			eloss_level(axis_no) = 1;
+			eloss_limit(axis_no) = 0;
+			break;
+		default:
+			eloss_ptr(axis_no) = 0;
+			break;
+		}
+		axis_no = axis_no + 1;
+		_axis_no = axis_no;
+	} // while
+	eloss_init_status = 1;
+} // if
+
+axis_no = 0;
+_axis_no = axis_no;
+// Loop through all 8 axis
+while(axis_no < 8){
+	axis_no = axis_no + 1;
+	_axis_no = axis_no;
+	if(encoder_type(axis_no) != ENCODER_RENISHAW_BISS)	continue;
+	call get_biss_eloss_status(axis_no);
+	
+	if(!((eloss_biss_status(axis_no) & $10000) >> 16))	
+		biss_bit16_debounce(axis_no) = biss_bit16_debounce(axis_no) + 1;
+	else
+		biss_bit16_debounce(axis_no) = 0;
+	if(biss_bit16_debounce(axis_no) > DEBOUNCE_LIMIT){
+		Sys.Udata[axis_no] = $80000000;				
+		eloss_biss_error(axis_no) = eloss_biss_error(axis_no) | $1;		// Encoder scale should be cleaned
+	}
+
+	if(!((eloss_biss_status(axis_no) & $20000) >> 17))
+		biss_bit17_debounce(axis_no) = biss_bit17_debounce(axis_no) + 1;
+	else
+		biss_bit17_debounce(axis_no) = 0;
+	if(biss_bit17_debounce(axis_no) > DEBOUNCE_LIMIT){
+		Sys.Udata[axis_no] = $80000000;				
+		eloss_biss_error(axis_no) = eloss_biss_error(axis_no) | $2;		// Absolute position data not valid or temperature too high
+	}
+
+	if((eloss_biss_status(axis_no) & $400000) >> 22)
+		biss_bit22_debounce(axis_no) = biss_bit22_debounce(axis_no) + 1;
+	else
+		biss_bit22_debounce(axis_no) = 0;
+	if(biss_bit22_debounce(axis_no) > DEBOUNCE_LIMIT){
+		Sys.Udata[axis_no] = $80000000;				
+		eloss_biss_error(axis_no) = eloss_biss_error(axis_no) | $4;		// CRC Err. (possible disconnection)
+	}
+
+	if((eloss_biss_status(axis_no) & $800000) >> 23)
+		biss_bit23_debounce(axis_no) = biss_bit23_debounce(axis_no) + 1;
+	else
+		biss_bit23_debounce(axis_no) = 0;
+	if(biss_bit23_debounce(axis_no) > DEBOUNCE_LIMIT){
+		Sys.Udata[axis_no] = $80000000;				
+		eloss_biss_error(axis_no) = eloss_biss_error(axis_no) | $8;		// Timeout Err.
+	}
+
+	if((eloss_biss_status(axis_no) & $FF0000) == $30000){
+		biss_good_debounce(axis_no) = biss_good_debounce(axis_no) + 1;
+		if(biss_good_debounce(axis_no) > (DEBOUNCE_LIMIT+5))
+			biss_good_debounce(axis_no) = (DEBOUNCE_LIMIT+5);
+	}
+	else{
+		biss_good_debounce(axis_no) = biss_good_debounce(axis_no) - 1;
+		if(biss_good_debounce(axis_no) < 0)
+			biss_good_debounce(axis_no) = 0;
+	}
+	if(biss_good_debounce(axis_no) > DEBOUNCE_LIMIT){
+		Sys.Udata[axis_no] = $00000000;				
+		eloss_biss_error(axis_no) = 0;		// Normal operation
+	}
+
+} // while
+
+CLOSE
+
+ENABLE PLC 4

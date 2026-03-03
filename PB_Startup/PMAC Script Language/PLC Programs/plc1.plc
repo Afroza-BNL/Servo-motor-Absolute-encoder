@@ -1,0 +1,28 @@
+OPEN PLC 1
+Sys.WDTReset = 5000 / (Sys.ServoPeriod * 2.258)
+CALL Timer(0.005)
+
+BrickLV.Reset = 1
+WHILE (BrickLV.Reset == 1){}
+IF (BrickLV.Reset == 0)
+{
+Sys.WDTReset = 0
+// OK TO ENABLE PLCs/ENERGIZE MOTORS HERE
+enable plc 4
+enable plc 5
+enable plc 7
+DISABLE PLC 1
+CALL Timer(0.005)
+}
+ELSE
+{
+// RESET FAILED, TAKE ACTION
+KILL 1..8
+DISABLE PLC 0..31
+SEND 1"RESET FAILED !!!"
+Sys.WDTReset = 0
+DISABLE PLC 1
+CALL Timer(0.005)
+}
+
+CLOSE

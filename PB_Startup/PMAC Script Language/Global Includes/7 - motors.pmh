@@ -1,0 +1,59 @@
+// MOTOR #4
+Motor[4].ServoCtrl = 1
+Motor[4].pEnc = EncTable[20].a
+Motor[4].pEnc2 = EncTable[20].a
+Motor[4].AdcMask = $FFFC0000
+Motor[4].pLimits = PowerBrick[0].Chan[3].Status.a
+Motor[4].AmpFaultLevel = 1
+Motor[4].PhaseOffset = 683
+Motor[4].PhaseCtrl = 4 
+Motor[4].PhaseMode = 0  // inject third harmonic for 3 phase motor
+//Motor[4].PowerOnMode = 4 // read abs encoder pos at power on
+//Motor[4].PowerOnMode = 1 // After phasing goes into FeFatal error
+Motor[4].PowerOnMode = 2
+
+Motor[4].pAbsPos = Acc84B[0].Chan[3].SerialEncDataA.a
+Motor[4].AbsPosFormat = $00082008
+Motor[4].AbsPosSf = 1                  
+Motor[4].HomeOffset = 0
+Motor[4].SlipGain = 0
+Motor[4].AdvGain = 0
+
+//Phase Position
+Motor[4].pPhaseEnc = ACC84B[0].Chan[3].SerialEncDataA.a
+Motor[4].PhaseEncLeftshift = 8
+Motor[4].PhaseEncRightshift = 8
+// 10 or 20 pole pairs?
+Motor[4].PhasePosSf = 2048*10/(exp2(8+32))
+
+Motor[4].pAbsPhasePos = Acc84B[0].Chan[3].SerialEncDataA.a
+Motor[4].AbsPhasePosFormat = $00082008
+// 10 or 20 pole pairs?
+Motor[4].AbsPhasePosSf = 2048*10/(exp2(32))
+
+L0=3991559
+Motor[4].AbsPhasePosOffset = -L0 * Motor[4].AbsPhasePosSf
+
+// Phase search algorithm
+//GLOBAL Mtr4PhasingTime = 3000; // Total phasing time [msec] --User Input
+//Motor[4].PhaseFindingTime = Mtr4PhasingTime * 0.5 / (Sys.ServoPeriod * (Sys.RtIntPeriod + 1))
+Motor[4].PhaseFindingTime=0
+//Motor[4].PhaseFindingDac = Motor[4].I2TSet	// Phasing search magnitude --User Input
+//Motor[4].AbsPhasePosOffset = 2048 / 5		// Qualifying motor movement
+
+
+Motor[4].Servo.MaxPosErr = 100000
+Motor[4].Servo.Kp = 0.15
+Motor[4].Servo.Kvff = 1.1
+Motor[4].Servo.Kaff = 1
+Motor[4].Servo.Kvfb = 0.15
+Motor[4].Servo.Ki = 0
+Motor[4].Servo.Kvifb = 0
+Motor[4].Servo.Kviff = 0
+Motor[4].IiGain=0.5
+Motor[4].IpfGain=4.5
+Motor[4].IpbGain=0
+Motor[4].JogSpeed=5
+Motor[4].JogTa=50
+Motor[4].JogTs=15
+Motor[4].InPosBand=10

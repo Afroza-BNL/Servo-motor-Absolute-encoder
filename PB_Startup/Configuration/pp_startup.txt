@@ -1,0 +1,3 @@
+Sys.WpKey = $AAAAAAAA
+
+enable plc 1
